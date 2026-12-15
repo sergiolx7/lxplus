@@ -25,6 +25,9 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html dist/index.html
+          mkdir -p dist/rifa-demo
+          cp rifa-demo/index.html dist/rifa-demo/index.html
+          grep -q 'SEM PAGAMENTOS REAIS' dist/rifa-demo/index.html
           if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
           touch dist/.nojekyll
       - name: Configure Pages
