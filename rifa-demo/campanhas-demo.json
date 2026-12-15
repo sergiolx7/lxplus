@@ -1,4 +1,17 @@
 {
+  "roleta": {
+    "numeros_por_giro": 20,
+    "premios": [
+      ["Sem prêmio", 50],
+      ["5 pontos", 20],
+      ["10 pontos", 12],
+      ["15 pontos", 8],
+      ["20 pontos", 5],
+      ["25 pontos", 3],
+      ["50 pontos", 1.5],
+      ["100 pontos", 0.5]
+    ]
+  },
   "campanhas": [
     {
       "id": "a",
