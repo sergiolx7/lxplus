@@ -1,0 +1,22 @@
+{
+  "campanhas": [
+    {
+      "id": "a",
+      "name": "Honda CG 160 Titan",
+      "desc": "Moto zero km • exemplo visual de prêmio",
+      "state": "Prévia",
+      "progress": 42,
+      "image": "moto-demo",
+      "highlight": true
+    },
+    {
+      "id": "b",
+      "name": "Smartphone premium",
+      "desc": "Exemplo de campanha futura",
+      "state": "Prévia",
+      "progress": 18,
+      "image": "",
+      "highlight": false
+    }
+  ]
+}

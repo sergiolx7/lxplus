@@ -20,13 +20,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate LX Group Apps portal
-        run: python3 scripts/validate-lx-apps.py
+        run: |
+          python3 scripts/validate-lx-apps.py
+          python3 scripts/validate-rifa-demo.py
       - name: Prepare public frontend
         run: |
           mkdir -p dist
           cp index.html dist/index.html
           mkdir -p dist/rifa-demo
           cp rifa-demo/index.html dist/rifa-demo/index.html
+          cp rifa-demo/campanhas-demo.json dist/rifa-demo/campanhas-demo.json
           grep -q 'SEM PAGAMENTOS REAIS' dist/rifa-demo/index.html
           if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
           touch dist/.nojekyll
