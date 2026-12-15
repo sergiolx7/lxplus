@@ -189,12 +189,20 @@ function roulette(){
  setTimeout(()=>{out.textContent=result;spin.disabled=false;spin.textContent=balance()?'Ver próximo giro':'Ver resultados';spin.onclick=roulette},fast?0:3050);
  }
 }
+let backupRules=null;
+function setRules(r){
+ rules=r;
+ if($('ruleText'))$('ruleText').textContent='1 giro a cada '+r.threshold+' números no mesmo pedido simulado.'
+}
 async function loadRules(){
- try{rules=await rpc('read');if($('ruleText'))$('ruleText').textContent='1 giro a cada '+rules.threshold+' números no mesmo pedido simulado.'}
- catch{if($('ruleText'))$('ruleText').textContent='Regras indisponíveis. Recarregue para tentar novamente.'}
+ try{
+ const current=await rpc('read');
+ setRules(current.revision>1?current:backupRules||current)
+ }catch{if(backupRules)setRules(backupRules)}
+ return rules
 }
 function loginWheel(){
- panel('Gestão da roleta',`<form id="authWheel"><p>Use a conta proprietária da LX Plus.</p><label>E-mail<input type="email" id="ownerMail" autocomplete="username" required></label><label>Senha<input type="password" id="ownerPass" autocomplete="current-password" required></label><button class="btn gold">Entrar</button><p role="status" id="authResult"></p></form>`);
+ panel('Gestão da roleta',`<form id="authWheel"><p>Use a conta proprietária da LX Plus.</p><label>E-mail<input type="email" id="ownerMail" autocomplete="username" required></label><label>Senha<input type="password" id="ownerPass" autocomplete="current-password" required></label><button class="btn gold">Entrar</button><p role="status" id="authResult"></p></form><details><summary>Se a API estiver indisponível</summary><p>Enquanto a versão local estiver ativa, edite a seção roleta no GitHub. O segundo valor de cada prêmio é a chance em %. A soma precisa ser 100. Apenas editores do repositório podem publicar.</p><a style="color:#ffce7c" target="_blank" rel="noopener" href="https://github.com/sergiolx7/lxplus/edit/main/rifa-demo/campanhas-demo.json">Editar configuração no GitHub</a></details>`);
  $('authWheel').onsubmit=async e=>{
  e.preventDefault();
  const form=e.target,msg=$('authResult');
@@ -203,9 +211,9 @@ function loginWheel(){
  try{
  const {access_token:token}=await request('/auth/v1/token?grant_type=password',data);
  const config=await rpc('read',{},token);
- if(!config.owner)throw Error();
+ if(!config.owner)throw Error();if(config.revision===1&&backupRules)Object.assign(config,{threshold:backupRules.threshold,prizes:backupRules.prizes});
  if(form.isConnected&&$('dialog').open)editRules(config,token)
- }catch{msg.textContent='Acesso indisponível. Confira a conta proprietária e a senha.'}
+ }catch(err){msg.textContent=err.message==='402'?'API da LX Plus restrita (402). Use a opção abaixo.':'Acesso indisponível. Confira a conta proprietária e a senha.'}
  }
 }
 function editRules(r,token){
@@ -253,10 +261,13 @@ $('demoEnter').onclick=()=>{$('demoAccountTitle').textContent='Olá, Pessoa de e
 $('demoLeave').onclick=()=>{$('demoAccountTitle').textContent='Experimente o cadastro';$('demoSessionStatus').textContent='Sessão de demonstração encerrada.';$('demoEnter').hidden=false;$('demoLeave').hidden=true};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('#siteMenu'))$('siteMenu').open=false;if(b.dataset.nav==='home'){view(false);return}if(b.dataset.gallery){const art=document.querySelector('.hero-art');if(art){const on=art.classList.toggle('detail');b.textContent=on?'Foto inteira':'Ampliar foto';b.setAttribute('aria-pressed',String(on))}return}
 if(b.dataset.campaign){const x=items.find(x=>x.id===b.dataset.campaign);if(x&&x.state==='Prévia'){
- b.disabled=true;rpc('read').then(r=>{rules=r;selectPack(x,4,false,r)}).catch(()=>show('Regras indisponíveis','Tente consultar a campanha novamente.')).finally(()=>b.disabled=false)
+ b.disabled=true;loadRules().then(r=>{selectPack(x,4,false,r)}).catch(()=>show('Regras indisponíveis','Tente consultar a campanha novamente.')).finally(()=>b.disabled=false)
 }else if(x)show(x.name,x.desc);return}
 if(b.dataset.info==='numeros')return tickets();
 if(b.dataset.info==='roleta')return roulette();
 if(b.dataset.info==='conta'){view(true);return}if(b.dataset.info==='ganhadores'){view(false);$('winners').scrollIntoView({behavior:'smooth'});return}const m={demoRules:['Regulamento da prévia','Não existe campanha real nesta versão. Todos os pedidos, números e pontos são fictícios. Não há cobrança ou prêmio real.'],demoAbout:['Rifa Milionária','Portal independente em fase de demonstração visual, sem operação comercial de sorteios.'],demoPrivacy:['Privacidade','O perfil é fictício e existe somente nesta sessão. O perfil de teste não coleta dados. O acesso à gestão usa autenticação da LX Plus.']};if(m[b.dataset.info])show(...m[b.dataset.info])});
-fetch('./campanhas-demo.json',{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Falha ao carregar');return r.json()}).then(v=>{if(!Array.isArray(v.campanhas))throw Error('Formato inválido');items=v.campanhas.filter(x=>x&&typeof x.id==='string');render();tick()}).catch(()=>{$('featured').textContent='Não foi possível carregar a prévia. Atualize a página.';$('count').textContent='Indisponível'});
+fetch('./campanhas-demo.json',{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Falha ao carregar');return r.json()}).then(v=>{if(!Array.isArray(v.campanhas))throw Error('Formato inválido');const w=v.roleta||{numeros_por_giro:20,premios:[['Sem prêmio',50],['5 pontos',20],['10 pontos',12],['15 pontos',8],['20 pontos',5],['25 pontos',3],['50 pontos',1.5],['100 pontos',0.5]]};
+ backupRules={threshold:w.numeros_por_giro,prizes:w.premios.map(([p,n])=>[p,Math.round(n*100)]),revision:'local'};
+ if(!rules||rules.revision===1)setRules(backupRules);
+ items=v.campanhas.filter(x=>x&&typeof x.id==='string');render();tick()}).catch(()=>{$('featured').textContent='Não foi possível carregar a prévia. Atualize a página.';$('count').textContent='Indisponível'});
 </script></body></html>
