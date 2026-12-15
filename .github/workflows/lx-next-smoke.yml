@@ -1,4 +1,4 @@
-name: LX Plus Next — Smoke Tests
+name: LX Group Apps and legacy smoke tests
 on:
   push:
     branches:
@@ -25,9 +25,24 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Identify portal generation
+        id: portal
+        run: |
+          if grep -q '<title>LX Group Apps' index.html; then
+            echo "static=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "static=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate new static portal
+        if: steps.portal.outputs.static == 'true'
+        run: python3 scripts/validate-lx-apps.py
       - uses: actions/setup-node@v4
+        if: steps.portal.outputs.static == 'false'
         with:
           node-version: '22'
-      - run: npm ci --ignore-scripts
-      - run: npm test
-      - run: npm run build
+      - if: steps.portal.outputs.static == 'false'
+        run: npm ci --ignore-scripts
+      - if: steps.portal.outputs.static == 'false'
+        run: npm test
+      - if: steps.portal.outputs.static == 'false'
+        run: npm run build
