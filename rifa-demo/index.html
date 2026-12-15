@@ -64,6 +64,10 @@ dialog .btn{margin:6px 0;width:100%}dialog h2{font-size:21px}dialog p{font-size:
 #result{text-align:center;font-weight:bold}button:disabled{opacity:.6;cursor:wait}
 @media(max-width:520px){.brand{font-size:15px}.brand svg{width:23px}.navtools .btn[data-info]{font-size:10px;padding:6px}.clock b{font-size:12px}.announcement{font-size:9px}.hero-art .art-credit{font-size:8px}.quick button{padding:12px 2px}.topline{align-items:start}}
 @media(max-width:370px){.brand svg{display:none}.brand{font-size:14px}.topline{display:block}.clock{text-align:left;margin-top:8px}.clock b{display:inline;margin-left:7px}}
+#editor input,#authWheel input{width:100%;min-width:0;background:#1c2230;color:white;padding:10px;border:1px solid #778196;border-radius:7px;margin:5px 0;font-size:16px}
+.prizeRow{display:grid;grid-template-columns:15px 1fr 28%;align-items:center;gap:6px}
+#editor p,#ruleText,#earned,#sum{color:#ffda89;font-size:14px;margin:10px 0}
+#editor button:disabled{cursor:not-allowed}#flow details{overflow-wrap:anywhere}
 </style></head><body><div class="announcement">CAMPANHAS FICTÍCIAS • SEM PAGAMENTOS REAIS</div><header><nav class="wrap"><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 10 10 9-15 9 15 10-10-6 23H11L5 12ZM12 41h24" stroke-linejoin="round"/></svg><div>RIFA MILIONÁRIA<small>PORTAL DE PREMIAÇÕES</small></div></div><div class="navtools"><button class="btn ghost" id="homeBtn">Início</button><button class="btn" data-info="numeros">Meus títulos</button><details class="menu" id="siteMenu"><summary aria-label="Abrir menu">☰</summary><div class="menuitems"><button data-nav="home">Início</button><button data-info="conta">Minha conta</button><button data-info="numeros">Meus números</button><button data-info="ganhadores">Ganhadores</button><button data-info="demoRules">Regulamento</button></div></details></div></nav></header>
 <main class="wrap" id="public"><div class="intro"><div><div class="eyebrow">Rifa Milionária</div><h1>Campanha em destaque</h1></div><span class="badge">DEMONSTRAÇÃO</span></div><div class="alert">ATENÇÃO • Não faça transferências. Esta página é uma simulação.</div><div id="featured"></div><div class="quick"><button data-info="numeros"><svg viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6ZM15 6v3m0 3v2m0 3v1"/></svg>Meus números</button><button data-info="roleta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg>Roleta premiada</button><button data-info="ganhadores"><svg viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v3c0 3 2 4 4 4m8-7h4v3c0 3-2 4-4 4m-4 2v5m-5 2h10"/></svg>Ganhadores</button><button data-info="conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="3"/><path d="M5 18c1-5 13-5 14 0"/></svg>Minha conta</button></div><section class="section"><div class="section-head"><h2>Outras campanhas</h2><span class="badge" id="count"></span></div><div class="cards" id="others"></div></section><section class="section"><div class="section-head"><h2>Finalizados</h2><span class="badge" id="endedCount">0</span></div><div id="ended" class="cards"></div></section><section class="section" id="winners"><div class="section-head"><h2>Últimos ganhadores</h2></div><p class="section-caption">Área de resultados e transparência das campanhas.</p><div class="winner-grid"><div class="winner-empty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18v14a9 9 0 0 1-18 0ZM15 10H7v7c0 5 3 8 9 8m17-15h8v7c0 5-3 8-9 8M24 30v10m-10 0h20"/></svg><strong>Nenhum ganhador publicado</strong>Esta demonstração não realiza sorteios. Resultados reais só poderão ser divulgados em campanhas devidamente autorizadas.</div></div></section><section class="transparency"><span class="eyebrow">Informações da plataforma</span><h2>Transparência em primeiro lugar</h2><p>Ambiente de apresentação. Não há vendas, recebimentos via Pix, números emitidos ou premiações reais. Nenhuma autorização comercial é declarada nesta prévia.</p><button class="btn ghost" data-info="demoRules">Consultar informações da campanha</button></section></main>
 <main class="wrap hidden" id="accountDemo"><div class="intro"><div><div class="eyebrow">Área do participante · Demonstração</div><h1>Minha conta</h1></div><span class="badge">DEMO</span></div><div class="notice">Use apenas o perfil fictício abaixo. Esta demonstração não solicita, transmite ou armazena dados pessoais reais e não permite compras.</div><div class="admin-grid"><section class="panel"><h2 id="demoAccountTitle">Experimente o cadastro</h2><p>Visualização do cadastro e da área de acesso.</p><label for="demoName">Nome completo</label><input id="demoName" value="Pessoa de exemplo" readonly><label for="demoEmail">E-mail</label><input id="demoEmail" value="exemplo@example.invalid" readonly><label for="demoPhone">Celular / WhatsApp</label><input id="demoPhone" value="(00) 00000-0000" readonly><label for="demoCpf">CPF</label><input id="demoCpf" value="***.***.***-**" readonly><div class="form-actions"><button class="btn gold" id="demoEnter">Acessar perfil de teste</button><button class="btn ghost" id="demoLeave" hidden>Sair do perfil</button></div><p id="demoSessionStatus" role="status" class="small" style="margin-top:10px">Nenhuma sessão de teste iniciada.</p></section><section class="panel"><h2>Seu espaço</h2><p>Conheça a organização da futura área pessoal.</p><div class="notice">Nenhum pedido, pagamento ou número real registrado.</div><button class="btn" data-info="numeros">Meus números</button><button class="btn" data-info="demoPrivacy">Privacidade</button></section></div><button class="btn ghost" id="demoBack">Voltar ao início</button></main><footer><div class="wrap"><strong style="color:var(--gold)">RIFA MILIONÁRIA</strong><p>Protótipo visual independente. Nenhuma participação, cobrança ou premiação real está disponível.</p><div class="footlinks"><button data-info="demoRules">Regulamento</button><button data-info="demoPrivacy">Privacidade</button><button data-info="demoAbout">Quem somos</button></div><p style="margin-top:8px">© 2026 · Demonstração de interface</p></div></footer><div class="bottom"><button id="bottomHome">⌂ Início</button><button data-info="numeros">▤ Meus números</button><button data-info="conta">♙ Conta</button></div><dialog id="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="flow"></div><button class="btn gold" id="closeDialog">Fechar</button></dialog><script>
@@ -90,18 +94,21 @@ function panel(title,body){
  if(!$('dialog').open)$('dialog').showModal();
  $('dialog').scrollTop=0;
 }
-function selectPack(x,q=4,extra=false){
+function selectPack(x,q=4,extra=false,r=rules){
+ if(!r){loadRules();return show('Regras em consulta','Tente novamente em instantes.')}
  panel(x.name,`<p>${esc(x.desc)}</p><strong>${cash(unit)} por número fictício</strong>
  <div class="packs">${[10,20,30,40,50,60].map(n=>`<button data-add="${n}">+${n}<small>Adicionar</small></button>`).join('')}</div>
  <div class="row"><button id="less" aria-label="Diminuir">−</button><input type="number" id="qty" min="1" max="500" inputmode="numeric" aria-label="Quantidade" value="${q}"><button id="more" aria-label="Aumentar">+</button></div>
  <label class="extra"><input type="checkbox" id="extra" ${extra?'checked':''}>Mais 10 números por R$ 8,95 • 50% de desconto</label>
  <div class="row" aria-live="polite"><span id="amount"></span><strong id="price"></strong></div>
- <button class="btn gold" id="review">Simular participação →</button>
+ <p id="earned" aria-live="polite"></p>${odds(r)}<button class="btn gold" id="review">Simular participação →</button>
  <details><summary>Números premiados de exemplo</summary><p>012347 · 058331 · 082453<br>Exemplos ilustrativos, sem valor ou resgate.</p></details>
- <details><summary>Regulamento da demonstração</summary><p>Escolha de 1 a 500 números e um pacote extra opcional. Os números de teste ficam disponíveis até recarregar a página. O relógio ilustra cinco dias a partir da abertura da página. A roleta é livre e independente dos pedidos.</p></details>`);
+ <details><summary>Regulamento da demonstração</summary><p>Escolha de 1 a 500 números e um pacote extra opcional. Os números de teste ficam disponíveis até recarregar a página. O relógio ilustra cinco dias a partir da abertura da página. Cada grupo de ${r.threshold} números em um único pedido confirmado libera 1 giro. Os extras contam. Não acumulamos sobras entre pedidos.</p></details>`);
  const qty=$('qty'),add=$('extra');
  function update(n){if(n!==undefined)qty.value=limit(n);
  $('amount').textContent=(limit(qty.value)+(add.checked?10:0))+' número(s)';
+ const count=limit(qty.value)+(add.checked?10:0);
+ $('earned').textContent='Roleta · '+label(spins(count,r))+' após confirmar. Faltam '+(r.threshold-count%r.threshold)+' para o próximo giro.';
  $('price').textContent=cash(total(qty.value,add.checked))}
  qty.oninput=add.onchange=()=>update();
  qty.onchange=()=>update(qty.value);
@@ -109,47 +116,123 @@ function selectPack(x,q=4,extra=false){
  $('more').onclick=()=>update(+qty.value+1);
  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>update(+qty.value+Number(b.dataset.add)));
  update();
- $('review').onclick=()=>review(x,limit(qty.value),add.checked)
+ $('review').onclick=()=>review(x,limit(qty.value),add.checked,r)
 }
-function review(x,q,extra){
+function review(x,q,extra,r){
  const size=q+(extra?10:0),price=cash(total(q,extra));
  panel('Resumo do pedido',`<strong>${esc(x.name)}</strong>
  <div class="row">${q} × ${cash(unit)}<span>${cash(q*unit)}</span></div>
  ${extra?'<div class="row">+10 com desconto<span>R$ 8,95</span></div>':''}
  <div class="row"><b>${size} números de teste</b><b>${price}</b></div>
- <div class="notice">Pix simulado • Nenhum código de pagamento será gerado.</div>
+ <p>Roleta · ${label(spins(size,r))} após a confirmação</p>${odds(r)}<div class="notice">Pix simulado • Nenhum código de pagamento será gerado.</div>
  <button id="confirmTest" class="btn gold">Simular confirmação do Pix</button>
  <button id="edit" class="btn ghost">Alterar quantidade</button>`);
- $('edit').onclick=()=>selectPack(x,q,extra);
- $('confirmTest').onclick=()=>{
+ $('edit').onclick=()=>selectPack(x,q,extra,r);
+ let done=false; $('confirmTest').onclick=()=>{if(done)return;done=true;
  if(used.size+size>900000)return show('Limite da prévia','Recarregue a página para reiniciar.');
  const nums=[];
  while(nums.length<size){
  const num=String(Math.floor(Math.random()*1000000)).padStart(6,'0');
  if(!used.has(num)){used.add(num);nums.push(num)}
  }
- orders.unshift({name:x.name,price,nums});tickets()
+ orders.unshift({name:x.name,price,nums,rules:r,left:spins(size,r),results:[]});tickets()
  }
 }
 function tickets(){
- panel('Meus números',orders.length?'<p>Pedidos simulados nesta página. Ao recarregar, os números serão apagados.</p><button class="btn gold" data-info="roleta">Testar roleta gratuita</button>'+orders.map(({name,price,nums},i)=>`<details ${i?'':'open'}><summary>${esc(name)} · ${nums.length} · ${price}</summary>${nums.map(n=>'<span class="ticket">'+n+'</span>').join('')}</details>`).join(''):'<p>Você ainda não simulou um pedido. Escolha uma campanha para testar.</p>')
+ panel('Meus números',orders.length?'<p>Pedidos simulados nesta página. Ao recarregar, os números serão apagados.</p><button class="btn gold" data-info="roleta">Roleta · '+label(balance())+'</button>'+orders.map(({name,price,nums},i)=>`<details ${i?'':'open'}><summary>${esc(name)} · ${nums.length} · ${price}</summary>${nums.map(n=>'<span class="ticket">'+n+'</span>').join('')}</details>`).join(''):'<p>Você ainda não simulou um pedido. Escolha uma campanha para testar.</p>')
+}
+const api='https://ubidogquzpdvrbzbhxda.supabase.co',pk='sb_publishable_8NKHuVKiyGMHtKs9FYJJsQ_Wz3MEjTZ';
+let rules=null;
+async function request(path,body,token){
+ const res=await fetch(api+path,{method:'POST',headers:{apikey:pk,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
+ if(!res.ok)throw Error(String(res.status));
+ return res.json()
+}
+const rpc=(name,body={},token)=>request('/rest/v1/rpc/lx_wheel_demo_'+name,body,token);
+const spins=(n,r)=>Math.floor(n/r.threshold);
+const balance=()=>orders.reduce((s,o)=>s+o.left,0);
+const label=n=>n===1?'1 giro':n+' giros';
+const percent=n=>(n/100).toLocaleString('pt-BR')+'%';
+function odds(r){
+ return '<details><summary>Chances por giro · versão '+r.revision+'</summary>'+r.prizes.map(([name,w],i)=>'<div class="row"><span>'+(i+1)+' · '+esc(name)+'</span><b>'+percent(w)+'</b></div>').join('')+'</details>'
+}
+function choose(prizes,draw){
+ for(let i=0;i<prizes.length;i++){draw-=prizes[i][1];if(draw<0)return i}
+ throw Error('Chances inválidas')
+}
+function drawIndex(prizes){
+ const rnd=new Uint32Array(1);
+ do{crypto.getRandomValues(rnd)}while(rnd[0]>=4294960000);
+ return choose(prizes,rnd[0]%10000)
 }
 function roulette(){
- const points=[10,5,25,0,50,15,20,0];
- panel('Roleta premiada',`<div class="wheel"><div id="disc">${points.map((p,i)=>'<b style="transform:rotate('+i*45+'deg)">'+p+'</b>').join('')}</div></div><p id="result" role="status">Pontos fictícios, sem valor em dinheiro.</p><button class="btn gold" id="spin">Girar grátis</button>`);
+ const o=orders.findLast(order=>order.left>0),r=o?.rules||rules;
+ const history=orders.flatMap(order=>order.results.map(s=>'<p>'+esc(order.name)+' · '+esc(s)+'</p>')).join('');
+ const summary=history?'<details><summary>Resultados desta sessão</summary>'+history+'</details>':'';
+ if(!r)return show('Roleta','Não foi possível consultar as regras. Atualize a página.');
+ if(!o)return panel('Roleta bloqueada',`<p>Você tem 0 giros. Cada grupo de ${r.threshold} números no mesmo pedido simulado libera 1 giro após a confirmação. O pacote extra também conta.</p>${odds(r)}${summary}<button class="btn gold" id="backShop">Ver campanhas</button>`),$('backShop').onclick=()=>{$('dialog').close();view(false)};
+ panel('Roleta premiada',`<strong id="balance">Saldo de ${label(balance())}</strong><p>${esc(o.name)} · Pedido de ${o.nums.length} números</p>
+ <div class="wheel"><div id="disc">${r.prizes.map((p,i)=>'<b style="transform:rotate('+i*45+'deg)">'+(i+1)+'</b>').join('')}</div></div>
+ <p id="result" role="status">Cada setor identifica um prêmio. Consulte as chances abaixo.</p>
+ <button class="btn gold" id="spin">Usar 1 giro</button>${odds(r)}${summary}`);
  const disc=$('disc'),spin=$('spin'),out=$('result');
- let angle=0;
  spin.onclick=()=>{
+ if(spin.disabled||!o.left)return;
  spin.disabled=true;
- const i=Math.floor(Math.random()*8),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
- angle+=1800+(360-i*45-angle%360+360)%360;
+ const i=drawIndex(r.prizes),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const result=(i+1)+' · '+r.prizes[i][0];
+ o.left--;o.results.push(result);
+ $('balance').textContent='Saldo de '+label(balance());
  out.textContent='Girando…';
  if(fast)disc.style.transition='none';
- disc.style.transform='rotate('+angle+'deg)';
- setTimeout(()=>{out.textContent=points[i]+' pontos fictícios';spin.disabled=false;spin.textContent='Girar novamente'},fast?0:3050);
+ disc.style.transform='rotate('+(2160-i*45)+'deg)';
+ setTimeout(()=>{out.textContent=result;spin.disabled=false;spin.textContent=balance()?'Ver próximo giro':'Ver resultados';spin.onclick=roulette},fast?0:3050);
  }
 }
-
+async function loadRules(){
+ try{rules=await rpc('read');if($('ruleText'))$('ruleText').textContent='1 giro a cada '+rules.threshold+' números no mesmo pedido simulado.'}
+ catch{if($('ruleText'))$('ruleText').textContent='Regras indisponíveis. Recarregue para tentar novamente.'}
+}
+function loginWheel(){
+ panel('Gestão da roleta',`<form id="authWheel"><p>Use a conta proprietária da LX Plus.</p><label>E-mail<input type="email" id="ownerMail" autocomplete="username" required></label><label>Senha<input type="password" id="ownerPass" autocomplete="current-password" required></label><button class="btn gold">Entrar</button><p role="status" id="authResult"></p></form>`);
+ $('authWheel').onsubmit=async e=>{
+ e.preventDefault();
+ const form=e.target,msg=$('authResult');
+ msg.textContent='Verificando acesso…';
+ const data={email:$('ownerMail').value.trim(),password:$('ownerPass').value};$('ownerPass').value='';
+ try{
+ const {access_token:token}=await request('/auth/v1/token?grant_type=password',data);
+ const config=await rpc('read',{},token);
+ if(!config.owner)throw Error();
+ if(form.isConnected&&$('dialog').open)editRules(config,token)
+ }catch{msg.textContent='Acesso indisponível. Confira a conta proprietária e a senha.'}
+ }
+}
+function editRules(r,token){
+ panel('Configurar roleta',`<form id="editor"><label>Números por giro<input id="minimum" type="number" required min="1" max="510" value="${r.threshold}"></label><p>Prêmio fictício e chance em %</p>
+ ${r.prizes.map(([p,w],i)=>`<div class="prizeRow">${i+1}<input aria-label="Prêmio ${i+1}" required maxlength="36" value="${esc(p)}"><input aria-label="Chance ${i+1}" required type="number" step="0.01" min="0" max="100" value="${w/100}"></div>`).join('')}
+ <strong id="sum"></strong><p>As alterações valem para novos pedidos. Os giros anteriores mantêm as chances originais.</p><button id="saveWheel" class="btn gold">Salvar regras</button><p id="saved" role="status"></p></form>`);
+ const form=$('editor'),msg=$('saved'),save=$('saveWheel');
+ function values(){
+ const prizes=Array.from(form.querySelectorAll('.prizeRow'),row=>{const [name,pct]=row.querySelectorAll('input');return [name.value.trim(),Math.round(pct.valueAsNumber*100)]});
+ const sum=prizes.reduce((n,p)=>n+p[1],0);
+ $('sum').textContent='Total de '+(Number.isFinite(sum)?percent(sum):'—')+' / 100%';
+ save.disabled=sum!==10000||prizes.some(p=>!p[0])||!form.checkValidity();
+ return prizes
+ }
+ form.oninput=()=>{msg.textContent='';values()};values();
+ form.onsubmit=async e=>{
+ e.preventDefault();if(save.disabled)return;
+ const body={p_prizes:values(),p_threshold:$('minimum').valueAsNumber,p_revision:r.revision};
+ save.disabled=true;
+ try{r=await rpc('save',body,token);rules=r;$('ruleText').textContent='1 giro a cada '+r.threshold+' números no mesmo pedido simulado.';msg.textContent='Regras salvas. Versão '+r.revision}
+ catch{msg.textContent='Falha ao salvar. Entre novamente para conferir a versão atual.'}
+ if(form.isConnected)values()
+ }
+}
+$('dialog').addEventListener('close',()=>{$('flow').replaceChildren();if(location.hash==='#gestao-roleta')history.replaceState(null,'',location.pathname+location.search)});
+window.addEventListener('hashchange',()=>{if(location.hash==='#gestao-roleta')loginWheel()});
+window.addEventListener('DOMContentLoaded',()=>{if(location.hash==='#gestao-roleta')loginWheel();loadRules()});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=x=>Math.min(100,Math.max(0,Number(x.progress)||0));
 const pf=x=>pct(x).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
@@ -161,7 +244,7 @@ function render(){let live=items.filter(x=>x.state==='Prévia'),f=live.find(x=>x
 ${f.image==='moto-demo'?'<button class="zoom" data-gallery="toggle" aria-pressed="false">Ampliar foto</button><span class="art-credit">Foto · correiodoestado.com.br</span>':''}</div>
 ${progress(f)}
 <div class="feature-body"><div class="topline"><h2>${esc(f.name)}</h2><div class="clock">Prazo simulado <b id="clock"></b></div></div>
-<p>${esc(f.desc)}</p><button class="btn gold cta" data-campaign="${esc(f.id)}">Simular compra</button></div></article>`:'<div class="empty">Nenhuma campanha em prévia.</div>';$('count').textContent=live.filter(x=>x!==f).length+' em prévia';$('others').innerHTML=live.filter(x=>x!==f).map(card).join('')||'<div class="empty">Novas campanhas em preparação.</div>';$('endedCount').textContent=items.filter(x=>x.state==='Encerrada').length;$('ended').innerHTML=items.filter(x=>x.state==='Encerrada').map(card).join('')||'<div class="empty">Nenhuma campanha encerrada.</div>'}
+<p>${esc(f.desc)}</p><p id="ruleText">${rules?'1 giro a cada '+rules.threshold+' números no mesmo pedido simulado.':'Consultando regras da roleta…'}</p><button class="btn gold cta" data-campaign="${esc(f.id)}">Simular compra</button></div></article>`:'<div class="empty">Nenhuma campanha em prévia.</div>';$('count').textContent=live.filter(x=>x!==f).length+' em prévia';$('others').innerHTML=live.filter(x=>x!==f).map(card).join('')||'<div class="empty">Novas campanhas em preparação.</div>';$('endedCount').textContent=items.filter(x=>x.state==='Encerrada').length;$('ended').innerHTML=items.filter(x=>x.state==='Encerrada').map(card).join('')||'<div class="empty">Nenhuma campanha encerrada.</div>'}
 function view(account=false){$('public').classList.toggle('hidden',account);$('accountDemo').classList.toggle('hidden',!account);window.scrollTo(0,0)}
 function show(t,p){$('flow').replaceChildren();$('dialogTitle').textContent=t;$('dialogText').textContent=p;$('dialog').showModal()}
 $('homeBtn').onclick=$('bottomHome').onclick=$('demoBack').onclick=()=>view(false);
@@ -169,9 +252,11 @@ $('closeDialog').onclick=()=>$('dialog').close();
 $('demoEnter').onclick=()=>{$('demoAccountTitle').textContent='Olá, Pessoa de exemplo';$('demoSessionStatus').textContent='Sessão de demonstração ativa. Nenhuma conta real criada.';$('demoEnter').hidden=true;$('demoLeave').hidden=false};
 $('demoLeave').onclick=()=>{$('demoAccountTitle').textContent='Experimente o cadastro';$('demoSessionStatus').textContent='Sessão de demonstração encerrada.';$('demoEnter').hidden=false;$('demoLeave').hidden=true};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('#siteMenu'))$('siteMenu').open=false;if(b.dataset.nav==='home'){view(false);return}if(b.dataset.gallery){const art=document.querySelector('.hero-art');if(art){const on=art.classList.toggle('detail');b.textContent=on?'Foto inteira':'Ampliar foto';b.setAttribute('aria-pressed',String(on))}return}
-if(b.dataset.campaign){const x=items.find(x=>x.id===b.dataset.campaign);if(x&&x.state==='Prévia')selectPack(x);else if(x)show(x.name,x.desc);return}
+if(b.dataset.campaign){const x=items.find(x=>x.id===b.dataset.campaign);if(x&&x.state==='Prévia'){
+ b.disabled=true;rpc('read').then(r=>{rules=r;selectPack(x,4,false,r)}).catch(()=>show('Regras indisponíveis','Tente consultar a campanha novamente.')).finally(()=>b.disabled=false)
+}else if(x)show(x.name,x.desc);return}
 if(b.dataset.info==='numeros')return tickets();
 if(b.dataset.info==='roleta')return roulette();
-if(b.dataset.info==='conta'){view(true);return}if(b.dataset.info==='ganhadores'){view(false);$('winners').scrollIntoView({behavior:'smooth'});return}const m={demoRules:['Regulamento da prévia','Não existe campanha real nesta versão. Todos os pedidos, números e pontos são fictícios. Não há cobrança ou prêmio real.'],demoAbout:['Rifa Milionária','Portal independente em fase de demonstração visual, sem operação comercial de sorteios.'],demoPrivacy:['Privacidade','O perfil é fictício e existe somente nesta sessão. Nenhum dado pessoal é coletado ou enviado.']};if(m[b.dataset.info])show(...m[b.dataset.info])});
+if(b.dataset.info==='conta'){view(true);return}if(b.dataset.info==='ganhadores'){view(false);$('winners').scrollIntoView({behavior:'smooth'});return}const m={demoRules:['Regulamento da prévia','Não existe campanha real nesta versão. Todos os pedidos, números e pontos são fictícios. Não há cobrança ou prêmio real.'],demoAbout:['Rifa Milionária','Portal independente em fase de demonstração visual, sem operação comercial de sorteios.'],demoPrivacy:['Privacidade','O perfil é fictício e existe somente nesta sessão. O perfil de teste não coleta dados. O acesso à gestão usa autenticação da LX Plus.']};if(m[b.dataset.info])show(...m[b.dataset.info])});
 fetch('./campanhas-demo.json',{cache:'no-store',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Falha ao carregar');return r.json()}).then(v=>{if(!Array.isArray(v.campanhas))throw Error('Formato inválido');items=v.campanhas.filter(x=>x&&typeof x.id==='string');render();tick()}).catch(()=>{$('featured').textContent='Não foi possível carregar a prévia. Atualize a página.';$('count').textContent='Indisponível'});
 </script></body></html>
